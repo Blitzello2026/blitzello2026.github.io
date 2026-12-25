@@ -33,9 +33,9 @@
 <meta name="twitter:description" content="مرّروا جهاز iPhone بينكم وجرّبوا تحديات مدتها عشر ثوانٍ. عدّوا الثواني الأخيرة معًا واستمتعوا بالألعاب النارية على الشاشة عند منتصف الليل.">
 <meta name="twitter:image" content="https://blitzello2026.github.io/assets/party.webp">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
-<link rel="stylesheet" href="party.css">
+<link rel="stylesheet" href="party.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "BLITZELLO", "description": "مرّروا جهاز iPhone بينكم وجرّبوا تحديات مدتها عشر ثوانٍ. عدّوا الثواني الأخيرة معًا واستمتعوا بالألعاب النارية على الشاشة عند منتصف الليل.", "applicationCategory": "GameApplication", "operatingSystem": "iOS", "url": "https://blitzello2026.github.io/party/ar.html", "downloadUrl": "https://apps.apple.com/app/id6849874812", "image": "https://blitzello2026.github.io/assets/party.webp", "inLanguage": ["de", "en", "fr", "es", "ar"]}</script>
-<script defer src="party.js"></script>
+<script defer src="party.js?v=2"></script>
 </head>
 <body data-title="ألعاب جماعية على جهاز iPhone واحد | BLITZELLO">
 <a class="skip" href="#warmup">انتقل إلى اللعبة</a>
@@ -51,17 +51,22 @@
 </section>
 <section class="demo" id="warmup" tabindex="-1" aria-labelledby="demo-title">
 <div class="card">
-<div class="cardhead"><h2 id="demo-title">خمس بطاقات للإحماء</h2><span id="counter" dir="ltr" hidden>1 / 5</span></div>
+<div class="cardhead"><h2 id="demo-title">لعبة جماعية أم لعبة لشخصين؟</h2><span id="counter" dir="ltr" hidden>1 / 5</span></div>
+<div class="modes" id="modes" role="group" aria-label="اختيار الجولة" hidden>
+<button type="button" aria-pressed="true" aria-controls="question rules" id="group">مع المجموعة</button>
+<button type="button" aria-pressed="false" aria-controls="question rules" id="pair">لشخصين</button></div>
+<p id="rules" aria-live="polite" aria-atomic="true">مرّروا الهاتف بعد كل تحدٍّ. العبوا هنا في المتصفح مع المؤقّت أو من دونه.</p>
 <div class="challenge"><p id="question" aria-live="polite" aria-atomic="true">اذكر ثلاثة أشياء تلمع. الألعاب النارية لا تُحتسب!</p>
 <output id="seconds" role="timer" aria-live="off" aria-label="الثواني المتبقية" hidden></output></div>
 <ol id="more" start="2"><li>قلّد ساعة تدقّ منتصف الليل من دون إصدار أي صوت.</li><li>ابتكر تهنئة بالعام الجديد تتضمّن كلمتَي «بطريق» و«قمر».</li><li>اذكر ثلاثة أشياء في الغرفة تصدر أصواتًا.</li><li>أدِّ حركة رقص بالتصوير البطيء وعلى الجميع تقليدك!</li></ol>
+<div id="pair-static"><h3>خمسة أسئلة لشخصين</h3><p id="pair-intro">العبا معًا في المتصفح. عُدّا إلى ثلاثة ثم قولا الإجابتين في الوقت نفسه. كل تطابق يمنحكما نقطة مشتركة. هل تحصدان خمس نقاط؟</p><ol id="pair-list"><li>أين تفضّلان قضاء يوم معًا، على الشاطئ أم في الجبال؟</li><li>وصلتما إلى وجهتكما. هل تستأجران دراجة بمقعدين أم قاربًا؟</li><li>بماذا تبدآن النزهة، بالفراولة أم بالجبن؟</li><li>للصورة التذكارية، هل ترسمان قلبًا باليدين أم تصنعان تعابير مضحكة؟</li><li>في طريق العودة، هل تغنّيان معًا أم تستمعان إلى قصة؟</li></ol></div>
 <div id="controls" hidden><button type="button" id="timer" data-stop="أوقف المؤقّت" data-done="انتهى الوقت!">ابدأ العد لعشر ثوانٍ</button><button type="button" id="next">البطاقة التالية <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
 </div>
-<p class="hint">مرّروا الهاتف بعد كل تحدٍّ. العبوا هنا في المتصفح مع المؤقّت أو من دونه.</p>
+
 <button type="button" id="share" data-message="من ينهي التحدي في عشر ثوانٍ؟ جرّبوا هذه الجولة قبل منتصف الليل." data-copied="تم نسخ الرابط" hidden><svg aria-hidden="true" width="18" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 4v11M7 8l5-5 5 5M6 12H3v9h18v-9h-3"/></svg>شارك اللعبة</button>
 <p id="response" role="status"></p>
 </section>
-<section class="features" aria-labelledby="features-title"><h2 id="features-title">ماذا يقدّم التطبيق؟</h2><ul><li>١٢ بطاقة مجانية للتحديات السريعة في كل وضع للمجموعة. يمكنكم تكرارها بلا حدود.</li><li>يختار كل لاعب لغة دوره من بين العربية والإنجليزية والألمانية والفرنسية والإسبانية.</li><li>يتبع العدّ التنازلي المجاني المنطقة الزمنية لجهاز iPhone. أبقوا التطبيق مفتوحًا لمشاهدة الألعاب النارية.</li></ul><a class="get" href="https://apps.apple.com/app/blitzello-partyspiele/id6849874812?ppid=95860285-be6d-4d4d-be0b-94485d0f2a18&amp;pt=130036344&amp;ct=nye27-web&amp;mt=8" data-regular="https://apps.apple.com/app/blitzello-partyspiele/id6849874812?ppid=30b62c88-6308-47d7-bbb5-4cd978055caf"><span>تنزيل اللعبة من App Store</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="fine">تنزيل مجاني · مشتريات اختيارية داخل التطبيق</p></section>
+<section class="features" aria-labelledby="features-title"><h2 id="features-title" data-regular="ماذا يقدّم التطبيق؟">ليلة رأس السنة في التطبيق</h2><ul><li>١٢ بطاقة مجانية للتحديات السريعة في كل وضع للمجموعة. يمكنكم تكرارها بلا حدود.</li><li>يختار كل لاعب لغة دوره من بين العربية والإنجليزية والألمانية والفرنسية والإسبانية.</li><li><h3>العد التنازلي لمنتصف الليل</h3>يتبع العدّ التنازلي المجاني المنطقة الزمنية لجهاز iPhone. أبقوا التطبيق مفتوحًا لمشاهدة الألعاب النارية.</li></ul><a class="get" href="https://apps.apple.com/app/blitzello-partyspiele/id6849874812?ppid=95860285-be6d-4d4d-be0b-94485d0f2a18&amp;pt=130036344&amp;ct=nye27-web&amp;mt=8" data-regular="https://apps.apple.com/app/blitzello-partyspiele/id6849874812?ppid=30b62c88-6308-47d7-bbb5-4cd978055caf"><span>تنزيل اللعبة من App Store</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="fine">تنزيل مجاني · مشتريات اختيارية داخل التطبيق</p></section>
 </main>
 <footer><a class="review" href="https://apps.apple.com/app/id6849874812?action=write-review">هل جرّبت التطبيق؟ شارك رأيك بصراحة</a><a href="../ar.html">المساعدة</a><a href="../privacy-ar.html">الخصوصية</a><a href="../ar.html#impressum">معلومات قانونية</a></footer>
 </body></html>

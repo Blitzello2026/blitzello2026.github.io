@@ -52,7 +52,17 @@ h1 span{display:block;color:var(--gold)}
 #controls button{font-weight:800;border-radius:.85rem;padding:.8rem;min-height:3.3rem}
 #timer{background:#a7f3e7;color:#213432}
 #next{background:var(--plum);color:white}
-.hint{margin:2rem auto .5rem;color:#f1ddf7;max-width:34rem;text-wrap:balance}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem;max-width:24rem;margin:1.15rem auto .7rem;padding:.28rem;background:#ede2f0;border-radius:1rem}
+.modes button{min-height:44px;background:transparent;padding:.44rem .5rem;color:var(--ink);font-weight:800;border-radius:.78rem}
+.modes button[aria-pressed=true]{background:var(--plum);color:var(--cream)}
+.modes button[aria-pressed=true]::before{content:"✓";margin-inline-end:.4em;color:var(--aqua)}
+#rules{font-size:1rem;color:#594063;max-width:38rem;text-align:center;margin:1rem auto .25rem;text-wrap:balance}
+.card button:focus-visible{outline:3px solid #006c78;outline-offset:2px}
+#pair-static{border-top:1px dashed #c6abc5}
+.features h3{margin:0 auto .4rem;font-size:1.05rem}
+#share{margin-block-start:1.8rem}
+@media(max-width:21rem){.modes{grid-template-columns:1fr}}
+@media(forced-colors:active){.modes button[aria-pressed=true]{border:3px solid Highlight}}
 #share{color:var(--aqua);padding:.7rem 1rem;font-weight:800;min-height:44px}
 #response{color:var(--gold);font-size:1.2rem;font-weight:800;min-height:1.8em}
 .features{border-top:1px solid #ffffff25;text-align:center;padding-block:2.2rem 2.8rem}

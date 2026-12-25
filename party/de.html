@@ -33,9 +33,9 @@
 <meta name="twitter:description" content="Gebt das iPhone weiter und löst kurze Aufgaben in zehn Sekunden. Um Mitternacht zählt ihr gemeinsam runter und seht das Feuerwerk auf dem Bildschirm.">
 <meta name="twitter:image" content="https://blitzello2026.github.io/assets/party.webp">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
-<link rel="stylesheet" href="party.css">
+<link rel="stylesheet" href="party.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "BLITZELLO", "description": "Gebt das iPhone weiter und löst kurze Aufgaben in zehn Sekunden. Um Mitternacht zählt ihr gemeinsam runter und seht das Feuerwerk auf dem Bildschirm.", "applicationCategory": "GameApplication", "operatingSystem": "iOS", "url": "https://blitzello2026.github.io/party/de.html", "downloadUrl": "https://apps.apple.com/app/id6849874812", "image": "https://blitzello2026.github.io/assets/party.webp", "inLanguage": ["de", "en", "fr", "es", "ar"]}</script>
-<script defer src="party.js"></script>
+<script defer src="party.js?v=2"></script>
 </head>
 <body data-title="Partyspiele für ein iPhone | BLITZELLO">
 <a class="skip" href="#warmup">Zum Spiel</a>
@@ -51,17 +51,22 @@
 </section>
 <section class="demo" id="warmup" tabindex="-1" aria-labelledby="demo-title">
 <div class="card">
-<div class="cardhead"><h2 id="demo-title">Fünf Karten zum Aufwärmen</h2><span id="counter" dir="ltr" hidden>1 / 5</span></div>
+<div class="cardhead"><h2 id="demo-title">Partyspiel oder Paarspiel?</h2><span id="counter" dir="ltr" hidden>1 / 5</span></div>
+<div class="modes" id="modes" role="group" aria-label="Spielrunde wählen" hidden>
+<button type="button" aria-pressed="true" aria-controls="question rules" id="group">Gruppe</button>
+<button type="button" aria-pressed="false" aria-controls="question rules" id="pair">Zu zweit</button></div>
+<p id="rules" aria-live="polite" aria-atomic="true">Gebt nach jeder Aufgabe das Handy weiter. Spielt direkt hier im Browser, mit oder ohne Timer.</p>
 <div class="challenge"><p id="question" aria-live="polite" aria-atomic="true">Nenne drei Dinge, die funkeln. Feuerwerk zählt nicht!</p>
 <output id="seconds" role="timer" aria-live="off" aria-label="Sekunden übrig" hidden></output></div>
 <ol id="more" start="2"><li>Spiele lautlos eine Uhr, die Mitternacht schlägt.</li><li>Erfinde einen Neujahrsspruch mit den Wörtern „Pinguin“ und „Mond“.</li><li>Nenne drei Dinge in diesem Raum, die Geräusche machen.</li><li>Zeig deinen besten Tanzschritt in Zeitlupe. Alle anderen machen mit!</li></ol>
+<div id="pair-static"><h3>Fünf Fragen für zwei</h3><p id="pair-intro">Spielt zu zweit im Browser. Zählt bis drei und antwortet gleichzeitig. Für jede Übereinstimmung gibt’s einen Punkt. Schafft ihr fünf?</p><ol id="pair-list"><li>Wohin geht euer nächster Ausflug – ans Wasser oder in die Berge?</li><li>Ihr seid am Ziel. Mietet ihr ein Tandem oder ein Ruderboot?</li><li>Was kommt beim Picknick zuerst auf die Decke – Erdbeeren oder Käse?</li><li>Welche Pose wählt ihr fürs Erinnerungsfoto – Herz mit den Händen oder Grimasse?</li><li>Und für die Heimfahrt – zusammen singen oder ein Hörspiel hören?</li></ol></div>
 <div id="controls" hidden><button type="button" id="timer" data-stop="Timer stoppen" data-done="Zeit ist um!">10 Sekunden starten</button><button type="button" id="next">Nächste Karte <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
 </div>
-<p class="hint">Gebt nach jeder Aufgabe das Handy weiter. Spielt direkt hier im Browser, mit oder ohne Timer.</p>
+
 <button type="button" id="share" data-message="Wer schafft die Aufgabe in zehn Sekunden? Probiert die Silvesterrunde aus." data-copied="Link kopiert" hidden><svg aria-hidden="true" width="18" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 4v11M7 8l5-5 5 5M6 12H3v9h18v-9h-3"/></svg>Spiel teilen</button>
 <p id="response" role="status"></p>
 </section>
-<section class="features" aria-labelledby="features-title"><h2 id="features-title">Das steckt in der App</h2><ul><li>12 kostenlose Blitzkarten pro Gruppenmodus, beliebig oft spielbar.</li><li>Alle wählen vorab die Sprache für ihre Züge – Deutsch, Englisch, Französisch, Spanisch oder Arabisch.</li><li>Der kostenlose Countdown nutzt die Zeitzone deines iPhones. Lass die App für das Feuerwerk geöffnet.</li></ul><a class="get" href="https://apps.apple.com/app/blitzello-partyspiele/id6849874812?ppid=95860285-be6d-4d4d-be0b-94485d0f2a18&amp;pt=130036344&amp;ct=nye27-web&amp;mt=8" data-regular="https://apps.apple.com/app/blitzello-partyspiele/id6849874812?ppid=30b62c88-6308-47d7-bbb5-4cd978055caf"><span>BLITZELLO im App Store laden</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="fine">Kostenlos laden · Optionale In-App-Käufe</p></section>
+<section class="features" aria-labelledby="features-title"><h2 id="features-title" data-regular="Das steckt in der App">Silvester in der App</h2><ul><li>12 kostenlose Blitzkarten pro Gruppenmodus, beliebig oft spielbar.</li><li>Alle wählen vorab die Sprache für ihre Züge – Deutsch, Englisch, Französisch, Spanisch oder Arabisch.</li><li><h3>Countdown mit Feuerwerk</h3>Der kostenlose Countdown nutzt die Zeitzone deines iPhones. Lass die App für das Feuerwerk geöffnet.</li></ul><a class="get" href="https://apps.apple.com/app/blitzello-partyspiele/id6849874812?ppid=95860285-be6d-4d4d-be0b-94485d0f2a18&amp;pt=130036344&amp;ct=nye27-web&amp;mt=8" data-regular="https://apps.apple.com/app/blitzello-partyspiele/id6849874812?ppid=30b62c88-6308-47d7-bbb5-4cd978055caf"><span>BLITZELLO im App Store laden</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="fine">Kostenlos laden · Optionale In-App-Käufe</p></section>
 </main>
 <footer><a class="review" href="https://apps.apple.com/app/id6849874812?action=write-review">Schon in der App gespielt? Ehrlich bewerten</a><a href="../index.html">Hilfe</a><a href="../datenschutz.html">Datenschutz</a><a href="../index.html#impressum">Impressum</a></footer>
 </body></html>

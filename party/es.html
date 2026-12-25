@@ -33,9 +33,9 @@
 <meta name="twitter:description" content="Pasen el iPhone de mano en mano y superen retos de diez segundos. A medianoche, disfruten de la cuenta atrás y los fuegos artificiales en pantalla.">
 <meta name="twitter:image" content="https://blitzello2026.github.io/assets/party.webp">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
-<link rel="stylesheet" href="party.css">
+<link rel="stylesheet" href="party.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "BLITZELLO", "description": "Pasen el iPhone de mano en mano y superen retos de diez segundos. A medianoche, disfruten de la cuenta atrás y los fuegos artificiales en pantalla.", "applicationCategory": "GameApplication", "operatingSystem": "iOS", "url": "https://blitzello2026.github.io/party/es.html", "downloadUrl": "https://apps.apple.com/app/id6849874812", "image": "https://blitzello2026.github.io/assets/party.webp", "inLanguage": ["de", "en", "fr", "es", "ar"]}</script>
-<script defer src="party.js"></script>
+<script defer src="party.js?v=2"></script>
 </head>
 <body data-title="Juegos de fiesta en un solo iPhone | BLITZELLO">
 <a class="skip" href="#warmup">Ir al juego</a>
@@ -51,17 +51,22 @@
 </section>
 <section class="demo" id="warmup" tabindex="-1" aria-labelledby="demo-title">
 <div class="card">
-<div class="cardhead"><h2 id="demo-title">Cinco cartas para empezar</h2><span id="counter" dir="ltr" hidden>1 / 5</span></div>
+<div class="cardhead"><h2 id="demo-title">¿Juego de fiesta o en pareja?</h2><span id="counter" dir="ltr" hidden>1 / 5</span></div>
+<div class="modes" id="modes" role="group" aria-label="Elige una ronda" hidden>
+<button type="button" aria-pressed="true" aria-controls="question rules" id="group">En grupo</button>
+<button type="button" aria-pressed="false" aria-controls="question rules" id="pair">En pareja</button></div>
+<p id="rules" aria-live="polite" aria-atomic="true">Pasa el teléfono después de cada reto. Juega aquí mismo, en tu navegador, con o sin cronómetro.</p>
 <div class="challenge"><p id="question" aria-live="polite" aria-atomic="true">Di tres cosas que brillen. ¡Los fuegos artificiales no cuentan!</p>
 <output id="seconds" role="timer" aria-live="off" aria-label="Segundos restantes" hidden></output></div>
 <ol id="more" start="2"><li>Imita un reloj que da las doce sin hacer ruido.</li><li>Inventa una felicitación de Año Nuevo con las palabras «pingüino» y «luna».</li><li>Nombra tres objetos de esta habitación que hagan ruido.</li><li>Muestra tu mejor paso de baile a cámara lenta. ¡Los demás te imitan!</li></ol>
+<div id="pair-static"><h3>Cinco preguntas para dos</h3><p id="pair-intro">Jueguen en pareja en el navegador. A la de tres, digan sus respuestas al mismo tiempo. Cada coincidencia suma un punto para los dos. ¿Conseguirán los cinco?</p><ol id="pair-list"><li>Para una escapada en pareja, ¿playa o montaña?</li><li>Ya llegaron. ¿Alquilan una bicicleta tándem o una barca?</li><li>Para empezar el pícnic, ¿fresas o queso?</li><li>Para la foto del recuerdo, ¿un corazón con las manos o una cara graciosa?</li><li>De regreso a casa, ¿cantar a dúo o escuchar una historia?</li></ol></div>
 <div id="controls" hidden><button type="button" id="timer" data-stop="Parar el cronómetro" data-done="¡Se acabó el tiempo!">Iniciar 10 segundos</button><button type="button" id="next">Otra carta <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
 </div>
-<p class="hint">Pasa el teléfono después de cada reto. Juega aquí mismo, en tu navegador, con o sin cronómetro.</p>
+
 <button type="button" id="share" data-message="¿Quién superará el reto en diez segundos? Prueba esta ronda de fin de año." data-copied="Enlace copiado" hidden><svg aria-hidden="true" width="18" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 4v11M7 8l5-5 5 5M6 12H3v9h18v-9h-3"/></svg>Compartir el juego</button>
 <p id="response" role="status"></p>
 </section>
-<section class="features" aria-labelledby="features-title"><h2 id="features-title">En la app</h2><ul><li>12 cartas relámpago gratis por modo de grupo. Juega tantas veces como quieras.</li><li>Cada persona puede elegir el idioma de sus turnos entre español, inglés, alemán, francés y árabe.</li><li>La cuenta atrás gratuita usa la zona horaria del iPhone. Mantén la app abierta para ver los fuegos artificiales.</li></ul><a class="get" href="https://apps.apple.com/app/blitzello-partyspiele/id6849874812?ppid=95860285-be6d-4d4d-be0b-94485d0f2a18&amp;pt=130036344&amp;ct=nye27-web&amp;mt=8" data-regular="https://apps.apple.com/app/blitzello-partyspiele/id6849874812?ppid=30b62c88-6308-47d7-bbb5-4cd978055caf"><span>Descargar en el App Store</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="fine">Descarga gratuita · Compras opcionales en la app</p></section>
+<section class="features" aria-labelledby="features-title"><h2 id="features-title" data-regular="En la app">Fin de año en la app</h2><ul><li>12 cartas relámpago gratis por modo de grupo. Juega tantas veces como quieras.</li><li>Cada persona puede elegir el idioma de sus turnos entre español, inglés, alemán, francés y árabe.</li><li><h3>Cuenta atrás de medianoche</h3>La cuenta atrás gratuita usa la zona horaria del iPhone. Mantén la app abierta para ver los fuegos artificiales.</li></ul><a class="get" href="https://apps.apple.com/app/blitzello-partyspiele/id6849874812?ppid=95860285-be6d-4d4d-be0b-94485d0f2a18&amp;pt=130036344&amp;ct=nye27-web&amp;mt=8" data-regular="https://apps.apple.com/app/blitzello-partyspiele/id6849874812?ppid=30b62c88-6308-47d7-bbb5-4cd978055caf"><span>Descargar en el App Store</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="fine">Descarga gratuita · Compras opcionales en la app</p></section>
 </main>
 <footer><a class="review" href="https://apps.apple.com/app/id6849874812?action=write-review">¿Ya jugaste en la app? Comparte tu opinión sincera</a><a href="../es.html">Ayuda</a><a href="../privacidad.html">Privacidad</a><a href="../es.html#impressum">Aviso legal</a></footer>
 </body></html>

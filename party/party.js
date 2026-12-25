@@ -15,8 +15,27 @@
   const format = new Intl.NumberFormat(document.documentElement.lang);
   const cards = [question.textContent, ...Array.from(more.children, card => card.textContent)];
   const ready = timer.textContent;
-  let index = 0, end = 0, ticking;
-  const showCounter = () => { counter.textContent = format.format(index + 1) + ' / ' + format.format(cards.length); };
+  const modes = byId('modes'), rules = byId('rules');
+  const pairStatic = byId('pair-static'), duo = byId('pair-list');
+  if (!duo) return;
+  const decks = [cards, Array.from(duo.children, card => card.textContent)];
+  const instructions = [rules.textContent, byId('pair-intro').textContent];
+  const buttons = [byId('group'), byId('pair')];
+  const positions = [0, 0];
+  let mode = 0;
+  function showCard() {
+    question.textContent = decks[mode][positions[mode]];
+    counter.textContent = format.format(positions[mode] + 1) + ' / ' + format.format(decks[mode].length);
+  }
+  buttons.forEach((button, choice) => button.addEventListener('click', () => {
+    if (choice === mode) return;
+    reset();
+    mode = choice;
+    buttons.forEach((node, slot) => node.setAttribute('aria-pressed', String(slot === mode)));
+    rules.textContent = instructions[mode];
+    showCard();
+  }));
+  let end = 0, ticking;
   function reset() {
     window.clearInterval(ticking);
     ticking = undefined;
@@ -45,12 +64,13 @@
   });
   next.addEventListener('click', () => {
     reset();
-    index = (index + 1) % cards.length;
-    question.textContent = cards[index];
-    showCounter();
+    positions[mode] = (positions[mode] + 1) % decks[mode].length;
+    showCard();
   });
   window.addEventListener('pagehide', reset);
-  showCounter();
+  showCard();
+  pairStatic.hidden = true;
+  modes.hidden = false;
   more.hidden = true;
   counter.hidden = false;
   control.hidden = false;

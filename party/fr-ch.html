@@ -33,9 +33,9 @@
 <meta name="twitter:description" content="Passez-vous l’iPhone pour une partie en famille ou entre amis. Chacun choisit sa langue. À minuit, place au feu d’artifice à l’écran !">
 <meta name="twitter:image" content="https://blitzello2026.github.io/assets/party.webp">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
-<link rel="stylesheet" href="party.css">
+<link rel="stylesheet" href="party.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "BLITZELLO", "description": "Passez-vous l’iPhone pour une partie en famille ou entre amis. Chacun choisit sa langue. À minuit, place au feu d’artifice à l’écran !", "applicationCategory": "GameApplication", "operatingSystem": "iOS", "url": "https://blitzello2026.github.io/party/fr-ch.html", "downloadUrl": "https://apps.apple.com/app/id6849874812", "image": "https://blitzello2026.github.io/assets/party.webp", "inLanguage": ["de", "en", "fr", "es", "ar"]}</script>
-<script defer src="party.js"></script>
+<script defer src="party.js?v=2"></script>
 </head>
 <body data-title="Jeux de soirée sur un seul iPhone | BLITZELLO">
 <a class="skip" href="#warmup">Aller au jeu</a>
@@ -51,17 +51,22 @@
 </section>
 <section class="demo" id="warmup" tabindex="-1" aria-labelledby="demo-title">
 <div class="card">
-<div class="cardhead"><h2 id="demo-title">Cinq cartes pour s’échauffer</h2><span id="counter" dir="ltr" hidden>1 / 5</span></div>
+<div class="cardhead"><h2 id="demo-title">Jeu de soirée ou jeu de couple ?</h2><span id="counter" dir="ltr" hidden>1 / 5</span></div>
+<div class="modes" id="modes" role="group" aria-label="Choisir une manche" hidden>
+<button type="button" aria-pressed="true" aria-controls="question rules" id="group">En groupe</button>
+<button type="button" aria-pressed="false" aria-controls="question rules" id="pair">À deux</button></div>
+<p id="rules" aria-live="polite" aria-atomic="true">Passez le téléphone après chaque défi. Jouez ici, dans votre navigateur, avec ou sans chrono.</p>
 <div class="challenge"><p id="question" aria-live="polite" aria-atomic="true">Cite trois choses à servir avec une raclette. Le fromage ne compte pas !</p>
 <output id="seconds" role="timer" aria-live="off" aria-label="Secondes restantes" hidden></output></div>
 <ol id="more" start="2"><li>Mime une horloge qui sonne minuit, sans faire de bruit.</li><li>Invente des vœux de bonne année avec les mots « pingouin » et « lune ».</li><li>Cite trois objets de cette pièce qui font du bruit.</li><li>Montre ton meilleur pas de danse au ralenti. Tout le monde t’imite !</li></ol>
+<div id="pair-static"><h3>Cinq questions pour deux</h3><p id="pair-intro">Jouez à deux dans votre navigateur. À trois, dites vos réponses en même temps. Chaque réponse identique vous rapporte un point en équipe. Vous visez le sans-faute ?</p><ol id="pair-list"><li>Pour un week-end à deux, vous préférez le bord du lac ou la montagne ?</li><li>Sur place, vous louez un tandem ou un pédalo ?</li><li>Pour les quatre-heures, vous choisissez une pomme ou un morceau de fromage ?</li><li>Pour la photo souvenir, vous formez un cœur avec les mains ou vous faites une grimace ?</li><li>Au retour, vous chantez en duo ou vous écoutez une histoire ?</li></ol></div>
 <div id="controls" hidden><button type="button" id="timer" data-stop="Arrêter le chrono" data-done="Temps écoulé !">Lancer le chrono de 10 s</button><button type="button" id="next">Carte suivante <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
 </div>
-<p class="hint">Passez le téléphone après chaque défi. Jouez ici, dans votre navigateur, avec ou sans chrono.</p>
+
 <button type="button" id="share" data-message="Un dernier défi avant minuit ? Essayez ces cinq cartes pour la Saint-Sylvestre." data-copied="Lien copié" hidden><svg aria-hidden="true" width="18" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 4v11M7 8l5-5 5 5M6 12H3v9h18v-9h-3"/></svg>Partager le jeu</button>
 <p id="response" role="status"></p>
 </section>
-<section class="features" aria-labelledby="features-title"><h2 id="features-title">Dans l’app</h2><ul><li>12 cartes éclair gratuites par mode de jeu, à rejouer à volonté.</li><li>Chacun peut choisir sa langue pour ses tours parmi le français, l’allemand, l’anglais, l’espagnol et l’arabe.</li><li>Le compte à rebours gratuit suit le fuseau horaire de votre iPhone. Gardez l’app ouverte pour le feu d’artifice.</li></ul><a class="get" href="https://apps.apple.com/ch/app/blitzello-partyspiele/id6849874812?ppid=95860285-be6d-4d4d-be0b-94485d0f2a18&amp;pt=130036344&amp;ct=nye27-web&amp;mt=8" data-regular="https://apps.apple.com/ch/app/blitzello-partyspiele/id6849874812?ppid=30b62c88-6308-47d7-bbb5-4cd978055caf"><span>Télécharger sur l’App Store</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="fine">Téléchargement gratuit · Achats intégrés facultatifs</p></section>
+<section class="features" aria-labelledby="features-title"><h2 id="features-title" data-regular="Dans l’app">La Saint-Sylvestre dans l’app</h2><ul><li>12 cartes éclair gratuites par mode de jeu, à rejouer à volonté.</li><li>Chacun peut choisir sa langue pour ses tours parmi le français, l’allemand, l’anglais, l’espagnol et l’arabe.</li><li><h3>Compte à rebours de minuit</h3>Le compte à rebours gratuit suit le fuseau horaire de votre iPhone. Gardez l’app ouverte pour le feu d’artifice.</li></ul><a class="get" href="https://apps.apple.com/ch/app/blitzello-partyspiele/id6849874812?ppid=95860285-be6d-4d4d-be0b-94485d0f2a18&amp;pt=130036344&amp;ct=nye27-web&amp;mt=8" data-regular="https://apps.apple.com/ch/app/blitzello-partyspiele/id6849874812?ppid=30b62c88-6308-47d7-bbb5-4cd978055caf"><span>Télécharger sur l’App Store</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="fine">Téléchargement gratuit · Achats intégrés facultatifs</p></section>
 </main>
 <footer><a class="review" href="https://apps.apple.com/app/id6849874812?action=write-review">Vous avez joué dans l’app ? Donnez votre avis</a><a href="../fr.html">Aide</a><a href="../confidentialite.html">Confidentialité</a><a href="../fr.html#impressum">Mentions légales</a></footer>
 </body></html>
