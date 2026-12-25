@@ -1,0 +1,77 @@
+'use strict';
+(() => {
+  const yearRound = Date.now() >= Date.UTC(2027, 0, 1, 12);
+  if (yearRound) {
+    document.title = document.body.dataset.title;
+    document.querySelectorAll('[data-regular]').forEach(node => {
+      if (node.tagName === 'A') node.href = node.dataset.regular;
+      else node.textContent = node.dataset.regular;
+    });
+  }
+  const byId = id => document.getElementById(id);
+  const control = byId('controls'), question = byId('question'), more = byId('more');
+  const next = byId('next'), timer = byId('timer'), seconds = byId('seconds');
+  const counter = byId('counter'), response = byId('response');
+  const format = new Intl.NumberFormat(document.documentElement.lang);
+  const cards = [question.textContent, ...Array.from(more.children, card => card.textContent)];
+  const ready = timer.textContent;
+  let index = 0, end = 0, ticking;
+  const showCounter = () => { counter.textContent = format.format(index + 1) + ' / ' + format.format(cards.length); };
+  function reset() {
+    window.clearInterval(ticking);
+    ticking = undefined;
+    seconds.hidden = true;
+    timer.textContent = ready;
+    response.textContent = '';
+  }
+  function tick() {
+    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    if (left === 0) {
+      reset();
+      response.textContent = timer.dataset.done;
+      seconds.textContent = format.format(0);
+    } else {
+      seconds.textContent = format.format(left);
+    }
+    seconds.hidden = false;
+  }
+  timer.addEventListener('click', () => {
+    if (ticking !== undefined) { reset(); return; }
+    response.textContent = '';
+    end = Date.now() + 10000;
+    timer.textContent = timer.dataset.stop;
+    ticking = window.setInterval(tick, 150);
+    tick();
+  });
+  next.addEventListener('click', () => {
+    reset();
+    index = (index + 1) % cards.length;
+    question.textContent = cards[index];
+    showCounter();
+  });
+  window.addEventListener('pagehide', reset);
+  showCounter();
+  more.hidden = true;
+  counter.hidden = false;
+  control.hidden = false;
+  const share = byId('share');
+  const url = document.querySelector('link[rel="canonical"]').href;
+  share.hidden = false;
+  share.addEventListener('click', async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({title: 'BLITZELLO', text: yearRound ? document.title : share.dataset.message, url});
+        return;
+      } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      response.textContent = share.dataset.copied;
+    } catch { response.textContent = url; }
+  });
+  const lang = byId('lang');
+  document.addEventListener('click', e => { if (!lang.contains(e.target)) lang.open = false; });
+  document.addEventListener('keydown', e => {
+    if (lang.open && e.key === 'Escape') { lang.open = false; lang.querySelector('summary').focus(); }
+  });
+})();
