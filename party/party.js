@@ -8,6 +8,21 @@
       else node.textContent = node.dataset.regular;
     });
   }
+  // Keep the game available on the page. Only the two store buttons are localized.
+  const source = new URLSearchParams(location.search);
+  const campaign = source.get('utm_campaign');
+  const market = campaign === 'nye27_us' ? 'us' : campaign === 'nye27_za' ? 'za' : null;
+  if (market && source.get('utm_source') === 'meta' && source.get('utm_medium') === 'paid_social') {
+    document.querySelectorAll('a.get').forEach(button => {
+      const store = new URL(button.href);
+      if (store.origin !== 'https://apps.apple.com' || !store.pathname.endsWith('/id6849874812')) return;
+      store.pathname = '/' + market + '/app/blitzello-party-games/id6849874812';
+      store.searchParams.set('pt', '130036344');
+      store.searchParams.set('ct', 'meta-' + market + '-ny27-pink');
+      store.searchParams.set('mt', '8');
+      button.href = store.href;
+    });
+  }
   const byId = id => document.getElementById(id);
   const control = byId('controls'), question = byId('question'), more = byId('more');
   const next = byId('next'), timer = byId('timer'), seconds = byId('seconds');
