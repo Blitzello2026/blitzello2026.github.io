@@ -13,17 +13,15 @@
   const campaign = source.get('utm_campaign');
   const market = new Map([['nye27_us', 'us'], ['nye27_za', 'za'], ['nye27_ca', 'ca']]).get(campaign);
   if (market && source.get('utm_source') === 'meta' && source.get('utm_medium') === 'paid_social') {
-    if (market === 'ca') {
-      // Preserve Canadian attribution when visitors choose another language.
-      document.querySelectorAll('#lang nav a').forEach(link => {
-        const page = new URL(link.href);
-        if (page.origin !== location.origin) return;
-        for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
-          if (source.has(key)) page.searchParams.set(key, source.get(key));
-        }
-        link.href = page.href;
-      });
-    }
+    // Keep the original campaign and storefront when visitors switch languages.
+    document.querySelectorAll('#lang nav a').forEach(link => {
+      const page = new URL(link.href);
+      if (page.origin !== location.origin) return;
+      for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
+        if (source.has(key)) page.searchParams.set(key, source.get(key));
+      }
+      link.href = page.href;
+    });
     document.querySelectorAll('a.get').forEach(button => {
       const store = new URL(button.href);
       if (store.origin !== 'https://apps.apple.com' || !store.pathname.endsWith('/id6849874812')) return;
