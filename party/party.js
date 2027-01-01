@@ -32,6 +32,27 @@
       button.href = store.href;
     });
   }
+  const channel=source.get('utm_source');
+  if (['instagram','facebook'].includes(channel) && source.get('utm_medium')==='organic_social' &&
+      ['birthday','party','campus','travel','date','valentine'].includes(campaign)) {
+    const tag=(channel==='instagram'?'ig':'fb')+'-'+campaign+'-27';
+    document.querySelectorAll('a.get').forEach(button=>{
+      const url=new URL(button.href);
+      if (url.origin!=='https://apps.apple.com'||!url.pathname.endsWith('/id6849874812')) return;
+      url.searchParams.set('pt','130036344');
+      url.searchParams.set('ct',tag);
+      url.searchParams.set('mt','8');
+      button.href=url.href;
+    });
+    document.querySelectorAll('#lang nav a').forEach(link=>{
+      const url=new URL(link.href);
+      if (url.origin!==location.origin) return;
+      url.searchParams.set('utm_source',channel);
+      url.searchParams.set('utm_medium','organic_social');
+      url.searchParams.set('utm_campaign',campaign);
+      link.href=url.href;
+    });
+  }
   const byId = id => document.getElementById(id);
   const control = byId('controls'), question = byId('question'), more = byId('more');
   const next = byId('next'), timer = byId('timer'), seconds = byId('seconds');
